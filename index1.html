@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title> Feliz cumple ati </title>
+  <link rel="stylesheet" href="estilos1.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+
+  <!-- 🔐 CONTRASEÑA -->
+  <div id="pantalla-password">
+    <div class="caja-password">
+      <h2> REQUIERE CONTRASEÑA P HIJITA </h2>
+      <p> ingresala por fi </p>
+
+      <input type="password" id="inputPassword" placeholder="Contraseña">
+      <button id="btnEntrar">Entrar</button>
+
+      <p id="errorPassword"></p>
+    </div>
+  </div>
+
+  <!-- 🏠 PANTALLA PRINCIPAL -->
+  <div class="tarjeta" id="principal">
+    <h1>Para la personita especial que lee esto &lt;3</h1>
+    <p></p>
+
+    <div class="opciones">
+      <button id="opcion1">🌧️ Lluvia de mensajitos, yupiii</button>
+      <button id="opcion2">☁️ Para pensar un poquito </button>
+      <button id="opcion3">😌 Feliz cumple uu </button>
+    </div>
+
+    <div id="resultado"></div>
+  </div>
+
+  <!-- 🌹 LLUVIA -->
+  <div id="apartado-lluvia">
+    <button id="btn-atras">⬅ Atrás</button>
+    <div id="lluvia"></div>
+  </div>
+
+  <!-- ❓ PREGUNTA -->
+  <div id="apartado-pregunta">
+    <button id="btn-atras-pregunta">⬅ Atrás</button>
+
+    <div class="contenedor-pregunta">
+
+      <div class="contenido-pregunta">
+        <p>Hora de una pregunta preguntona :b</p>
+        <p><strong>¿De que color es el caballo rosa de Pablito?</strong></p>
+
+        <button onclick="respuesta1()"> Verde </button>
+        <button onclick="respuesta2()"> Amarillo </button>
+        <button onclick="respuesta3()"> Rosado </button>
+
+        <div id="resultadoPregunta"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 💌 CARTA -->
+  <div id="apartado-carta">
+    <button id="btn-atras-carta">⬅ Volver</button>
+
+    <div class="carta">
+      <h2> &lt;3 </h2>
+      <p id="texto-carta"></p>
+    </div>
+  </div>
+
+  <script src="script1.js" defer></script>
+
+</body>
+</html>

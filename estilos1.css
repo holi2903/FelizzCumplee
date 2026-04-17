@@ -1,0 +1,308 @@
+body {
+  background-color: #ffe4f0;
+  font-family: 'Arial', sans-serif;
+  text-align: center;
+  padding: 50px;
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* ========================= */
+/* 🏠 TARJETA PRINCIPAL */
+/* ========================= */
+.tarjeta {
+  background: #fff;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  max-width: 500px;
+  width: 100%;
+  margin: auto;
+}
+
+h1 {
+  font-size: 36px;
+  font-family: 'Cursive', sans-serif;
+  color: #d81b60;
+}
+
+p {
+  font-size: 20px;
+  color: #4a148c;
+}
+
+.opciones {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.opciones button {
+  background-color: #ff80ab;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  padding: 15px 40px;
+  font-size: 20px;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.3s;
+  width: 250px;
+}
+
+.opciones button:hover {
+  background-color: #d81b60;
+  transform: scale(1.1);
+}
+
+#resultado {
+  margin-top: 30px;
+  font-size: 22px;
+  color: #d81b60;
+  font-weight: bold;
+}
+
+/* ========================= */
+/* 🌧 LLUVIA */
+/* ========================= */
+#apartado-lluvia {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(20,20,20,0.95);
+  z-index: 999;
+}
+
+#btn-atras {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px 20px;
+  font-size: 18px;
+  border: none;
+  border-radius: 8px;
+  background-color: #ff4081;
+  color: white;
+  cursor: pointer;
+  z-index: 1000;
+}
+
+#lluvia {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* caída */
+@keyframes caer {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(100vh); opacity: 1; }
+}
+
+/* explosión */
+@keyframes explosion {
+  0% { transform: scale(0); opacity: 1; }
+  50% { transform: scale(1.5); opacity: 1; }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+.explosion {
+  position: absolute;
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff80ab;
+  animation: explosion 5s ease forwards;
+}
+
+/* ========================= */
+/* 🔐 CONTRASEÑA */
+/* ========================= */
+#pantalla-password {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff80ab, #8e24aa);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+.caja-password {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  width: 90%;
+  max-width: 300px;
+}
+
+.caja-password input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.caja-password button {
+  margin-top: 15px;
+  padding: 10px;
+  width: 100%;
+  background: #ff4081;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#errorPassword {
+  color: red;
+  margin-top: 10px;
+}
+
+/* ========================= */
+/* ❓ PREGUNTA */
+/* ========================= */
+#apartado-pregunta {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #ff80ab, #8e24aa);
+  z-index: 999;
+  color: white;
+  justify-content: center;
+  align-items: center;
+}
+
+#btn-atras-pregunta,
+#btn-atras-carta {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: none;
+  background-color: #ff4081;
+  color: white;
+  cursor: pointer;
+}
+
+/* contenedor */
+.contenedor-pregunta {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px;
+  width: 90%;
+  max-width: 400px;
+  box-shadow: 0 0 25px rgba(0,0,0,0.3);
+}
+
+/* botones pregunta */
+.contenido-pregunta button {
+  display: block;
+  margin: 10px auto;
+  padding: 12px;
+  width: 100%;
+  border-radius: 12px;
+  border: none;
+  background: white;
+  color: #d81b60;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contenido-pregunta button:hover {
+  background: #d81b60;
+  color: white;
+  transform: scale(1.05);
+}
+
+#resultadoPregunta {
+  margin-top: 20px;
+}
+
+/* ========================= */
+/* 💌 CARTA */
+/* ========================= */
+#apartado-carta {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #8e24aa, #ff80ab);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+.carta {
+  background: #fff;
+  color: #d81b60;
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 400px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(0,0,0,0.4);
+  animation: abrirCarta 0.8s ease;
+}
+
+@keyframes abrirCarta {
+  from { transform: scale(0.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+/* ========================= */
+/* 📱 RESPONSIVE */
+/* ========================= */
+@media (max-width: 600px) {
+
+  body {
+    padding: 20px;
+  }
+
+  .tarjeta {
+    width: 100%;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  .opciones button {
+    width: 100%;
+    font-size: 18px;
+  }
+
+  .explosion {
+    font-size: 18px;
+  }
+}
+/* ========================= */
+/* 🎁 REGALO FINAL FIX */
+/* ========================= */
+
+.regalo-final img {
+  width: 180px;
+  max-width: 80%;
+  height: auto;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.regalo-final p {
+  color: #d81b60;
+  font-size: 18px;
+  font-weight: bold;
+}
